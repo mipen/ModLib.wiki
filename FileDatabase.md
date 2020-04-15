@@ -46,7 +46,7 @@ if(someClass !=null)
 &nbsp;
 ## `SaveToFile`
 ```
-public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Loadables)
+public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)
 ```
 ### Arguments
 * `moduleFolderName` - The folder name of your module.
@@ -88,10 +88,29 @@ If you need to remove an existing file created for an object, you can use the `D
 public static string GetFileNameFor(ISerialisableFile sf)
 ```
 ### Arguments
+* `sf` - The instance of the object to get the file name for.
+
+### Returns
+* `string` - Returns the file name for the given object instance. This takes the form `"{object's type name}.{object's id}.xml"`.
+
+### Usage
+Use this method to retrieve the file name for the given object instance in the format that the FileDatabase uses.
 
 &nbsp;
 ## `GetPathForModule`
 ```
-public static string GetPathForModule(string moduleName, Location location)
+public static string GetPathForModule(string moduleFolderName, Location location)
 ```
 ### Arguments
+* `moduleFolderName` - The name of the folder for the module that is calling the method.
+* `location` - The intended location that the path should point towards. This will either be the `Modules/ModuleFolderName` folder or the `Configs` folder.
+
+### Returns
+* `string` - Returns the path that the calling module will use.
+
+### Usage
+This method returns either the module's `Configs` folder or the root folder for that module. For example, calling:
+```
+string path = FileDatabase.GetPathForModule("TestMod",Location.Modules);
+```
+Will return the following path `(BannerlordDirectory)/Modules/TestMod`.
