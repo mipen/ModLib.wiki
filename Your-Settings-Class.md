@@ -134,7 +134,3 @@ This will add the `SomeMultiplier` and `MultiplierEnabled` setting properties to
 <br/>
 <br/>
 For more advanced use cases, check the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute wiki page.
-
-<br/>
-<br/>
-[Back to top](#contents)
