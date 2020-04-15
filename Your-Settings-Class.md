@@ -18,6 +18,14 @@ public override string ID { get; set; } = "MyModSettings";
 * `ModuleFolderName` is the name of your module's folder (the folder that you place in the game's `Modules` folder). This is used when the Settings System saves your settings class to file.
 * `ID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
 
+It is safest to store your settings class' ID in a constant string value, so that you can use it throughout your mod and there is no risk of you writing it incorrectly.
+```
+public const string InstanceID="MyModSettings";
+```
+And then you can initialise the ID property using this constant.
+```
+public override string ID { get; set; } = InstanceID;
+```
 ### Accessing Your Settings Class
 To access your settings class from elsewhere in your mod, you can call the `SettingsDatabase.GetSettings` method from the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) class. This method takes an ID string and returns the settings class with that ID value.
 
@@ -31,6 +39,7 @@ public static MySettingsClass Instance
      }
 }
 ```
+Now you can call `MySettingsClass.Instance` to access the instance of your settings class.
 
 ### Properties
 You are now ready to start adding properties to your class. Properties are your settings
