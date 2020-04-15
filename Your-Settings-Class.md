@@ -9,6 +9,7 @@ This page will go through the steps to set up your settings class for use with t
 * [Saving your Settings Class](#saving-your-settings-class)
 * [Enabling Settings to be used with the Settings Menu](#enabling-settings-to-be-used-with-the-settings-menu)
 * [Grouping Settings Together in the Settings Menu](#grouping-settings-together-in-the-settings-menu)
+* [Conclusion](#conclusion)
 
 ### Inheritance
 The first step is to inherit from the base settings type.
@@ -134,3 +135,8 @@ This will add the `SomeMultiplier` and `MultiplierEnabled` setting properties to
 <br/>
 <br/>
 For more advanced use cases, check the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute wiki page.
+
+### Conclusion
+The above has been a brief and simple overview on how to add your own settings class to the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) and how to enable it to be used with the Settings Menu. For more in-depth explanations of the various systems in ModLib, check their corresponding wiki pages.
+
+[Back to top](#contents)
