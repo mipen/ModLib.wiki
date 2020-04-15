@@ -16,4 +16,8 @@ public const string SettingsInstanceID = "MyModSettings";
 ```
 * `ModName` is the name of your mod. This is what will be displayed in the Mod Settings Menu.
 * `ModuleFolderName` is the name of your module's folder (the folder that you place in the game's `Modules` folder). This is used when the Settings System saves your settings class to file.
-* `SettingsInstanceID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
+* `SettingsInstanceID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
+
+Once you have these set up, you are ready to start adding setting properties to your class.
+
+## Properties
