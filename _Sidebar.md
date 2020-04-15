@@ -3,5 +3,5 @@
 
 Settings System
 * [Your Settings Class]()
-* [SettingsBase]()
+* [SettingsBase](https://github.com/mipen/ModLib/wiki/SettingsBase)
 * [SettingsDatabase]()
