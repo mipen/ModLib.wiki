@@ -1,2 +1,2 @@
 ## Getting Started with the File Management System
-To use the File Management System, your object needs to implement the ISerialisableFile interface. This is located in the ModLib.Interfaces namespace.
+To use the File Management System, your object needs to implement the [ISerialisableFile](https://github.com/mipen/ModLib/wiki/ISerialisableFile) interface. This is located in the ModLib.Interfaces namespace.
