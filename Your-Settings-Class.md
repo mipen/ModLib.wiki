@@ -138,6 +138,6 @@ This will add the `SomeMultiplier` and `MultiplierEnabled` setting properties to
 For more advanced use cases, check the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute wiki page.
 
 ### Conclusion
-The above has been a brief and simple overview on how to add your own settings class to the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) and how to enable it to be used with the Settings Menu. For more in-depth explanations of the various systems in ModLib, check their corresponding wiki pages.
+The above has been a brief and simple overview on how to add your own settings class to the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) and how to enable it to be used with the Settings Menu. For more in-depth explanations of the various systems in ModLib, check their corresponding wiki pages. You can see the demo settings class that was created for this wiki page [here](https://github.com/mipen/ModLib/blob/master/DemoSettingsClass.cs).
 
 [Back to top](#contents)
