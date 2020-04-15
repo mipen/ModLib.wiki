@@ -1,3 +1,5 @@
+The File Management System is a simple to use system for serialising and deserialising objects to and from xml files. It will enable you to save instance data for use between game sessions.
+
 ## Getting Started with the FileDatabase
 This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, check out the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) wiki page.
 
