@@ -1,5 +1,5 @@
 ## Getting Started with the FileDatabase
-This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, take a look at the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) wiki page.
+This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, check out the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) wiki page.
 
 To use the File Management System, your object needs to implement the [ISerialisableFile](https://github.com/mipen/ModLib/wiki/ISerialisableFile) interface. This is located in the ModLib.Interfaces namespace.
 
@@ -18,6 +18,7 @@ protected override void OnSubModuleLoad()
      }
      catch(Exception ex)
      {
+          //Handle exceptions here
      }
 }
 ```
@@ -40,3 +41,10 @@ if(someClass !=null)
 
 ## Saving an Instance to File
 To save an instance of an object to file, you can call the `public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)` method.
+This method will save your instance to file and return a bool value to show whether the operation was successful or not.
+Saving an instance will also add it to the FileDatabase if you wish to retrieve it from somewhere else in your mod.
+```
+SomeClass someClass = new SomeClass();
+FileDatabase.SaveToFile(ModuleFolderName, someClass);
+```
+You can optionally choose the location that the file is saved to - the `ModuleData/Loadables` or the `Configs` folder (which is located in `My Documents`.
