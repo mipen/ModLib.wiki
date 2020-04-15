@@ -1,7 +1,7 @@
 [File Management System](https://github.com/mipen/ModLib/wiki/File-Management-System)
 * [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase)
 
-[Settings System]
+Settings System
 * [Your Settings Class]()
 * [SettingsBase]()
 * [SettingsDatabase]()
