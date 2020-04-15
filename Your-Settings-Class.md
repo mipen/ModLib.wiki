@@ -7,6 +7,8 @@ This page will go through the steps to set up your settings class for use with t
 * [Properties](#properties)
 * [Registering Your Settings Class with the SettingsDatabase](#registering-your-settings-class-with-the-settingsDatabase)
 * [Saving your Settings Class](#saving-your-settings-class)
+* [Enabling Settings to be used with the Settings Menu](#enabling-settings-to-be-used-with-the-settings-menu)
+* [Grouping Settings Together in the Settings Menu](#grouping-settings-together-in-the-settings-menu)
 
 ### Inheritance
 The first step is to inherit from the base settings type.
@@ -98,4 +100,18 @@ Whenever you change a value in your settings class in your mod, you should call 
 ### Enabling Settings to be used with the Settings Menu
 Now that you have your settings class setup and ready to use, you can set it up to be configured in the Settings Menu.<br/>
 By virtue of existing and being registered with the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase), your mod will be listed in the Settings Menu. You will notice that there are no settings shown when you click on your mod in the menu though.<br/>
-You must use the [`SettingPropertyAttribute`] attribute
+You must use the [`SettingProperty`](https://github.com/mipen/ModLib/wiki/SettingPropertyAttribute) attribute to tell the Settings Menu that the property is something that can be shown. The Settings Menu can currently only use properties which are of bool, int or float types.
+```
+[XmlElement]
+[SettingProperty("SomeMultipler",1f,3f,"This is a multiplier")]
+public float SomeMultiplier {get; set;} = 1.5f;
+[XmlElement]
+[SettingProperty("SomeMultiplier Enabled","Enables SomeMultiplier")]
+public bool MultiplierEnabled {get; set;} =true;
+```
+Now if you open the settings menu and select your mod, you will see that the settings are listed and can be changed. It is that easy to add settings to the menu!<br/>
+<br/>
+For more advanced use cases, check the [`SettingProperty`](https://github.com/mipen/ModLib/wiki/SettingPropertyAttribute) attribute wiki page.
+
+### Grouping Settings Together in the Settings Menu
+To group settings together, you can add the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute to your property.
