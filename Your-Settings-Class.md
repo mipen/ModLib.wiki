@@ -23,15 +23,16 @@ This is the abstract [`SettingsBase`](https://github.com/mipen/ModLib/wiki/Setti
 ```
 public override string ModName => "MyMod";
 public override string ModuleFolderName => MyModFolder;
+[XmlElement]
 public override string ID { get; set; } = "MyModSettings";
 ```
 * `ModName` is the name of your mod. This is what will be displayed in the Mod Settings Menu.
 * `ModuleFolderName` is the name of your module's folder (the folder that you place in the game's `Modules` folder). This is used when the Settings System saves your settings class to file.
-* `ID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
+* `ID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique. Make sure this is tagged with the `[XmlElement]` attribute from the `System.Xml.Serialization` namespace. This is required to ensure the ID is saved when the settings class is serialised.
 
 It is safest to store your settings class' ID in a constant string value, so that you can use it throughout your mod and there is no risk of you writing it incorrectly.
 ```
-public const string InstanceID="MyModSettings";
+public const string InstanceID = "MyModSettings";
 ```
 And then you can initialise the ID property using this constant.
 ```
@@ -104,7 +105,7 @@ By virtue of existing and being registered with the [SettingsDatabase](https://g
 You must use the [`SettingProperty`](https://github.com/mipen/ModLib/wiki/SettingPropertyAttribute) attribute to tell the Settings Menu that the property is something that can be shown. The Settings Menu can currently only use properties which are of bool, int or float types.
 ```
 [XmlElement]
-[SettingProperty("SomeMultipler",1f,3f,"This is a multiplier")]
+[SettingProperty("SomeMultiplier",1f,3f,"This is a multiplier")]
 public float SomeMultiplier {get; set;} = 1.5f;
 [XmlElement]
 [SettingProperty("SomeMultiplier Enabled","Enables SomeMultiplier")]
@@ -119,7 +120,7 @@ For more advanced use cases, check the [`SettingProperty`](https://github.com/mi
 To group settings together, you can add the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute to your property.
 ```
 [XmlElement]
-[SettingProperty("Some Multipler",1f,3f,"This is a multiplier")]
+[SettingProperty("Some Multiplier",1f,3f,"This is a multiplier")]
 [SettingPropertyGroup("Group 1")]
 public float SomeMultiplier {get; set;} = 1.5f;
 [XmlElement]
@@ -127,7 +128,7 @@ public float SomeMultiplier {get; set;} = 1.5f;
 [SettingPropertyGroup("Group 1")]
 public bool MultiplierEnabled {get; set;} =true;
 [XmlElement]
-[SettingProperty("Some Other Multipler",1f,3f,"This is another multiplier")]
+[SettingProperty("Some Other Multiplier",1f,3f,"This is another multiplier")]
 [SettingPropertyGroup("Group 2")]
 public float SomeOtherMultiplier {get; set;} = 1.5f;
 ```
