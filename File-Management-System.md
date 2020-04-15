@@ -1,4 +1,6 @@
 ## Getting Started with the FileDatabase
+This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, take a look at the [FileDatabase]() wiki page.
+
 To use the File Management System, your object needs to implement the [ISerialisableFile](https://github.com/mipen/ModLib/wiki/ISerialisableFile) interface. This is located in the ModLib.Interfaces namespace.
 
 ## Loading Files
@@ -22,3 +24,19 @@ protected override void OnSubModuleLoad()
 This will load all files located in the `Modules/TestMod/ModuleData/Loadables` directory, including sub-folders within that directory.
 
 ## Retrieving Instances from FileDatabase
+To retrieve an instance of a deserialised object from the FileDatabase, you can call the `public static T Get<T>(string id)` method. You will need to know the ID of the instance that you want to retrieve.
+```
+SomeClass someClass = FileDatabase.Get<SomeClass>("someID");
+```
+
+If the ID or the type doesn't exist within the FileDatabase, this method will return null.
+
+```
+if(someClass !=null)
+{
+     //Do something
+}
+```
+
+## Saving an Instance to File
+To save an instance of an object to file, you can call the `public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)` method.
