@@ -6,5 +6,5 @@
 * [SettingsBase](https://github.com/mipen/ModLib/wiki/SettingsBase)
 * [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase)
 * [Settings Attributes]()
-** [SettingPropertyAttribute]()
-** [SettingPropertyGroupAttribute]()
+   * [SettingPropertyAttribute]()
+   * [SettingPropertyGroupAttribute]()
