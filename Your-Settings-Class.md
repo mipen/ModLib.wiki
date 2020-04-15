@@ -6,6 +6,7 @@ This page will go through the steps to set up your settings class for use with t
 * [Accessing Your Settings Class](#accessing-your-settings-class)
 * [Properties](#properties)
 * [Registering Your Settings Class with the SettingsDatabase](#registering-your-settings-class-with-the-settingsDatabase)
+* [Saving your Settings Class](#saving-your-settings-class)
 
 ### Inheritance
 The first step is to inherit from the base settings type.
@@ -92,4 +93,9 @@ You can do this using the `SettingsDatabase.SaveSettings` method. Pass the insta
 ```
 SettingsDatabase.SaveSettings(MyModSettings.Instance);
 ```
+Whenever you change a value in your settings class in your mod, you should call the `SettingsDatabase.SaveSettings` method to commit that change to file. The exception to this is when the settings are changed in the Settings Menu, as it is saved automatically by the Settings Menu in this case.
+
 ### Enabling Settings to be used with the Settings Menu
+Now that you have your settings class setup and ready to use, you can set it up to be configured in the Settings Menu.<br/>
+By virtue of existing and being registered with the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase), your mod will be listed in the Settings Menu. You will notice that there are no settings shown when you click on your mod in the menu though.<br/>
+You must use the [`SettingPropertyAttribute`] attribute
