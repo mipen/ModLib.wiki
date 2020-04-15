@@ -1,5 +1,5 @@
 ## Getting Started with the FileDatabase
-This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, take a look at the [FileDatabase]() wiki page.
+This is a quick overview of the use of the FileDatabase static class. For a more in-depth look, take a look at the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) wiki page.
 
 To use the File Management System, your object needs to implement the [ISerialisableFile](https://github.com/mipen/ModLib/wiki/ISerialisableFile) interface. This is located in the ModLib.Interfaces namespace.
 
