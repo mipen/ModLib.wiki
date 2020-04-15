@@ -35,11 +35,19 @@ public static MySettingsClass Instance
 {
      get
      {
-          return (MySettingsClass)SettingsDatabase.GetSettings("MyModSettings");
+          return (MySettingsClass)SettingsDatabase.GetSettings(InstanceID);
      }
 }
 ```
-Now you can call `MySettingsClass.Instance` to access the instance of your settings class.
+This will automatically call the `SettingsDatabase.GetSettings` method and retrieve the instance of your settings class from the SettingsDatabase. Now you can call `MySettingsClass.Instance` to access the instance of your settings class.
 
 ### Properties
-You are now ready to start adding properties to your class. Properties are your settings
+You are now ready to start adding properties to your class. The properties you use will represent the setting values for your mod. Settings can be of the type bool, int or float. 
+```
+[XmlElement]
+public float SomeMultiplier {get; set;} = 1.5f;
+[XmlElement]
+public bool MultiplierEnabled {get; set;} =true;
+```
+The properties you use should include a getter and a setter. You should initialise the property to the default value you want the setting to start at.
+To ensure the setting is serialised and deserialised properly, add the `[XmlElement]` attribute to the property. This is in the `System.Xml.Serialization` namespace.
