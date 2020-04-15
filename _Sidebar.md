@@ -2,6 +2,6 @@
 * [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase)
 
 Settings System
-* [Your Settings Class]()
+* [Your Settings Class](https://github.com/mipen/ModLib/wiki/Your-Settings-Class)
 * [SettingsBase](https://github.com/mipen/ModLib/wiki/SettingsBase)
-* [SettingsDatabase]()
+* [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase)
