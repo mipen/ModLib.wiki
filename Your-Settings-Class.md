@@ -53,7 +53,26 @@ The properties you use should include a getter and a setter. You should initiali
 To ensure the setting is serialised and deserialised properly, add the `[XmlElement]` attribute to the property. This is in the `System.Xml.Serialization` namespace.
 
 ### Registering Your Settings Class with the SettingsDatabase
-Now that your settings class is setup, you can register it with the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase).
-This should be done in the `OnSubModuleLoad` method of your mod's `SubModule` class, after you have initialised the [FileDatabase]().
+Now that your settings class is setup, you can register it with the [`SettingsDatabase`](https://github.com/mipen/ModLib/wiki/SettingsDatabase)`.RegisterSettings` method.
+This should be done in the `OnSubModuleLoad` method of your mod's `SubModule` class, after you have initialised the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase).
+```
+public class MyModSubModule : MBSubModuleBase
+{
+     protected override void OnSubModuleLoad()
+     {
+          try
+          {
+               FileDatabase.Initialise("MyModFolder");
+               MyModSettings settings = FileDatabase.Get<MyModSettings>(MyModSettings.InstanceID);
+               if(settings == null) settings = new MyModSettings();
+               SettingsDatabase.RegisterSettings(settings);
+          }
+          catch(Exception ex)
+          {
+               //Handle exceptions
+          }
+     }
+}
+```
 
 ### Enabling Settings to be used with the Settings Menu
