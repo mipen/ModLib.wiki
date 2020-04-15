@@ -34,14 +34,24 @@ public static T Get<T>(string id)
 * `T` - Returns the instance of the object of type `T` with the given ID from the FileDatabase. If there is no type `T` or the ID doesn't exist in the FileDatabase, returns `null`.
 
 ### Usage
-This method is used to retrieve an instance of an object from the FileDatabase.
+This method is used to retrieve an instance of an object from the FileDatabase. Pass the type `T` and the `id` and the method will search the FileDatabase for an instance of type `T` with the same `id`. If it cannot find anything, it will return null. The best practice is to check if the retrieved object is null before doing something with it. 
+```
+SomeClass someClass = FileDatabase.Get<SomeClass>("someID");
+if(someClass !=null)
+{
+     //Do something
+}
+```
 
 &nbsp;
 ## `SaveToFile`
 ```
-public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)
+public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Loadables)
 ```
 ### Arguments
+* `moduleFolderName` - The folder name of your module.
+* `sf` - The instance of the object to be saved to file.
+* `location` - Optional: The location to save the file to. It will save it to the `ModuleData/Loadables` folder by default, but can be set to save to the Configs folder if desired.
 
 &nbsp;
 ## `DeleteFile`
