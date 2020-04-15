@@ -40,7 +40,7 @@ if(someClass !=null)
 ```
 
 ## Saving an Instance to File
-To save an instance of an object to file, you can call the `public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)` method.
+To save an instance of an object to file, you can call the `public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Loadables)` method.
 This method will save your instance to file and return a bool value to show whether the operation was successful or not.
 Saving an instance will also add it to the FileDatabase if you wish to retrieve it from somewhere else in your mod.
 ```
