@@ -82,6 +82,5 @@ public class MyModSubModule : MBSubModuleBase
 }
 ```
 Use the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) to load the instance of your settings class. Remember that the `FileDatabase.Get<T>` method returns null if it couldn't find an instance with the given type and ID. We can use this to tell if the settings file has been created or not.
-&nbsp;
-The line `if(settings == null) settings = new MyModSettings();` will create a new instance of your settings class if it has not been created before.
+<br/>The line `if(settings == null) settings = new MyModSettings();` will create a new instance of your settings class if it has not been created before.
 ### Enabling Settings to be used with the Settings Menu
