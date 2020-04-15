@@ -53,13 +53,34 @@ public static bool SaveToFile(string moduleFolderName, ISerialisableFile sf, Loc
 * `sf` - The instance of the object to be saved to file.
 * `location` - Optional: The location to save the file to. It will save it to the `ModuleData/Loadables` folder by default, but can be set to save to the Configs folder if desired.
 
+### Returns
+* `bool` - Returns `true` if the operation was successful. Returns `false` if an exception occurred.
+
+### Usage
+Calling the `SaveToFile` method will save the given instance to an xml file immediately. It will also add the object instance to the FileDatabase for retrieval later using the [`Get<T>`](#gett) method.
+
 &nbsp;
 ## `DeleteFile`
 ```
-public static bool DeleteFile(string moduleName, string fileName, Location location = Location.Modules)
-public static bool DeleteFile(string moduleName, ISerialisableFile sf, Location location = Location.Modules)
+public static bool DeleteFile(string moduleFolderName, string fileName, Location location = Location.Modules)
 ```
 ### Arguments
+* `moduleFolderName` - The name of the module folder to find the file in.
+* `fileName` - The name of the file to delete.
+* `location` - Optional: The location of the file, either the `ModuleData/Loadables` folder or the `Configs` folder.
+
+### Overrides
+```
+public static bool DeleteFile(string moduleFolderName, ISerialisableFile sf, Location location = Location.Modules)
+```
+### Different Arguments
+* `sf` - The instance of the object whose file should be deleted can optionally be passed as an argument. This will create the `fileName` argument from the passed instance for the default method.
+
+### Returns
+* `bool` - Returns `true` if the file was successfully deleted. Returns `false` if there was an exception or the file couldn't be found.
+
+### Usage
+If you need to remove an existing file created for an object, you can use the `DeleteFile` method to remove it. The method only looks in the given `moduleFolderName` folder. If the directory created from `moduleFolderName` doesn't exist, the method will throw an exception.
 
 &nbsp;
 ## `GetFileNameFor`
