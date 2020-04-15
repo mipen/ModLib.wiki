@@ -1,4 +1,3 @@
-# FileDatabase
 ## Methods
 * [`Initialise`](#initialise)
 * [`Get<T>`](#gett)
