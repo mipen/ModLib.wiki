@@ -50,3 +50,5 @@ SomeClass someClass = new SomeClass();
 FileDatabase.SaveToFile(ModuleFolderName, someClass);
 ```
 You can optionally choose the location that the file is saved to - the `ModuleData/Loadables` or the `Configs` folder (which is located in `My Documents`.
+
+Only properties marked with the `[XmlElement]` attribute from the `System.Xml.Serialization` namespace will be serialised.
