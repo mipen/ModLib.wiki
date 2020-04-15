@@ -1,5 +1,12 @@
 Your settings class will be the basis for the settings in your mod. This class will hold all of the setting data that you need and will be serialised and deserialised to keep that data between game sessions.
 This page will go through the steps to set up your settings class for use with the Settings System.
+
+### Contents
+* [Inheritance](#inheritance)
+* [Accessing Your Settings Class](#accessing-your-settings-class)
+* [Properties](#properties)
+* [Registering Your Settings Class with the SettingsDatabase](#registering-your-settings-class-with-the-settingsDatabase)
+
 ### Inheritance
 The first step is to inherit from the base settings type.
 ```
@@ -74,5 +81,6 @@ public class MyModSubModule : MBSubModuleBase
      }
 }
 ```
-
+Use the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) to load the instance of your settings class. Remember that the `FileDatabase.Get<T>` method returns null if it couldn't find an instance with the given type and ID. We can use this to tell if the settings file has been created or not.
+The line `if(settings == null) settings = new MyModSettings();` will create a new instance of your settings class if it has not been created before.
 ### Enabling Settings to be used with the Settings Menu
