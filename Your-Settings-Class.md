@@ -12,12 +12,25 @@ This is the abstract [`SettingsBase`](https://github.com/mipen/ModLib/wiki/Setti
 ```
 public override string ModName => "MyMod";
 public override string ModuleFolderName => MyModFolder;
-public const string SettingsInstanceID = "MyModSettings";
+public override string ID { get; set; } = "MyModSettings";
 ```
 * `ModName` is the name of your mod. This is what will be displayed in the Mod Settings Menu.
 * `ModuleFolderName` is the name of your module's folder (the folder that you place in the game's `Modules` folder). This is used when the Settings System saves your settings class to file.
-* `SettingsInstanceID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
+* `ID` is the ID of your settings class. This is used to identify it in the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase). This should be unique to your mod. Generally, including your mod's name in this will help to ensure that it is unique.
 
-Once you have these set up, you are ready to start adding setting properties to your class.
+### Accessing Your Settings Class
+To access your settings class from elsewhere in your mod, you can call the `SettingsDatabase.GetSettings` method from the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) class. This method takes an ID string and returns the settings class with that ID value.
 
-## Properties
+The recommended method for getting your settings class instance is to include a static "Instance" property inside the class.
+```
+public static MySettingsClass Instance
+{
+     get
+     {
+          return (MySettingsClass)SettingsDatabase.GetSettings("MyModSettings");
+     }
+}
+```
+
+### Properties
+You are now ready to start adding properties to your class. Properties are your settings
