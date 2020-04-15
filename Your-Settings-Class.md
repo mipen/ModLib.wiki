@@ -83,4 +83,13 @@ public class MyModSubModule : MBSubModuleBase
 ```
 Use the [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase) to load the instance of your settings class. Remember that the `FileDatabase.Get<T>` method returns null if it couldn't find an instance with the given type and ID. We can use this to tell if the settings file has been created or not.
 <br/>The line `if(settings == null) settings = new MyModSettings();` will create a new instance of your settings class if it has not been created before.
+
+Registering your settings class with the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase) will add it to the database and allow it to be found when calling the `SettingsDatabase.GetSettings` method.
+
+### Saving your Settings Class
+Now that your settings class is set up and in use, you may want to save it to file.<br/>
+You can do this using the `SettingsDatabase.SaveSettings` method. Pass the instance of your settings class to the method and it will be saved to file.
+```
+SettingsDatabase.SaveSettings(MyModSettings.Instance);
+```
 ### Enabling Settings to be used with the Settings Menu
