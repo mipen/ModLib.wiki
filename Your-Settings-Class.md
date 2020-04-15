@@ -42,7 +42,7 @@ public static MySettingsClass Instance
 This will automatically call the `SettingsDatabase.GetSettings` method and retrieve the instance of your settings class from the SettingsDatabase. Now you can call `MySettingsClass.Instance` to access the instance of your settings class.
 
 ### Properties
-You are now ready to start adding properties to your class. The properties you use will represent the setting values for your mod. Settings can be of the type bool, int or float. 
+You are now ready to start adding properties to your class. The properties you use will represent the setting values for your mod.
 ```
 [XmlElement]
 public float SomeMultiplier {get; set;} = 1.5f;
@@ -51,3 +51,9 @@ public bool MultiplierEnabled {get; set;} =true;
 ```
 The properties you use should include a getter and a setter. You should initialise the property to the default value you want the setting to start at.
 To ensure the setting is serialised and deserialised properly, add the `[XmlElement]` attribute to the property. This is in the `System.Xml.Serialization` namespace.
+
+### Registering Your Settings Class with the SettingsDatabase
+Now that your settings class is setup, you can register it with the [SettingsDatabase](https://github.com/mipen/ModLib/wiki/SettingsDatabase).
+This should be done in the `OnSubModuleLoad` method of your mod's `SubModule` class, after you have initialised the [FileDatabase]().
+
+### Enabling Settings to be used with the Settings Menu
