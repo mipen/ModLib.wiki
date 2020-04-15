@@ -109,9 +109,32 @@ public float SomeMultiplier {get; set;} = 1.5f;
 [SettingProperty("SomeMultiplier Enabled","Enables SomeMultiplier")]
 public bool MultiplierEnabled {get; set;} =true;
 ```
-Now if you open the settings menu and select your mod, you will see that the settings are listed and can be changed. It is that easy to add settings to the menu!<br/>
+Now if you open the settings menu and select your mod, you will see that the settings are listed and can be changed. It is that easy to add settings to the menu!
+<br/>
 <br/>
 For more advanced use cases, check the [`SettingProperty`](https://github.com/mipen/ModLib/wiki/SettingPropertyAttribute) attribute wiki page.
 
 ### Grouping Settings Together in the Settings Menu
 To group settings together, you can add the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute to your property.
+```
+[XmlElement]
+[SettingProperty("Some Multipler",1f,3f,"This is a multiplier")]
+[SettingPropertyGroup("Group 1")]
+public float SomeMultiplier {get; set;} = 1.5f;
+[XmlElement]
+[SettingProperty("Some multiplier Enabled","Enables SomeMultiplier")]
+[SettingPropertyGroup("Group 1")]
+public bool MultiplierEnabled {get; set;} =true;
+[XmlElement]
+[SettingProperty("Some Other Multipler",1f,3f,"This is another multiplier")]
+[SettingPropertyGroup("Group 2")]
+public float SomeOtherMultiplier {get; set;} = 1.5f;
+```
+This will add the `SomeMultiplier` and `MultiplierEnabled` setting properties to `Group 1` and the `SomeOtherMultiplier` setting property to `Group 2`. They will be displayed in these groups in the settings menu.
+<br/>
+<br/>
+For more advanced use cases, check the [`SettingPropertyGroup`](https://github.com/mipen/ModLib/wiki/SettingPropertyGroupAttribute) attribute wiki page.
+
+<br/>
+<br/>
+[Back to top](#contents)
