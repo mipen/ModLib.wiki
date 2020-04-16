@@ -1,5 +1,4 @@
-[Using ModLib as a Reference](https://github.com/mipen/ModLib/wiki/Using-ModLib-as-a-Reference)
-&nbsp;
+[Using ModLib as a Reference](https://github.com/mipen/ModLib/wiki/Using-ModLib-as-a-Reference)<br/>
 [File Management System](https://github.com/mipen/ModLib/wiki/File-Management-System)
 * [FileDatabase](https://github.com/mipen/ModLib/wiki/FileDatabase)
 
