@@ -5,6 +5,8 @@ Integrating ModLib now creates a 'soft dependancy'. This means that if you are o
 All abstract definitions have been moved into the new ModLib.Definitions.dll file. This file will be bundled along with your mod and will ensure there won't be errors if ModLib isn't installed.
 
 # Project References
+There are two files you can reference from ModLib: `ModLib.dll` and `ModLib.Definitions.dll`. </br>
+If you only wish 
 
 # Implementing the Settings System
 Using the settings system is now much easier. All Settings classes are now automatically collected which means you no longer need to register them manually.
