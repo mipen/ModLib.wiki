@@ -4,6 +4,8 @@ Integrating ModLib now creates a 'soft dependancy'. This means that if you are o
 # ModLib.Definitions
 All abstract definitions have been moved into the new ModLib.Definitions.dll file. This file will be bundled along with your mod and will ensure there won't be errors if ModLib isn't installed.
 
+# Project References
+
 # Implementing the Settings System
 Using the settings system is now much easier. All Settings classes are now automatically collected which means you no longer need to register them manually.
 Simply inherit from the `ModLib.Definitions.SettingsBase` class and define the abtract properties it contains (Visual studio will warn you about what needs to be done).
@@ -28,15 +30,16 @@ public class SubModule : MBSubModuleBase
 ```
 The `harmony.PatchAll()` method relies on data contained inside Bannerlord Tweaks' Settings class. Calling this method inside the `OnBeforeInitialModuleScreenSetAsRoot()` ensures that, if ModLib is installed, the settings class is deserialised before providing that data.
 
-# Accessing the instance of your settings class
+# Accessing the Instance of your Settings Class
 As in the old implementation, you can easily access the instance of your settings class through a static property.
 Add the following property to your settings class:
 ```
-public static Settings Instance
+public static MySettingsClass Instance
 {
      get
      {
-          return (Settings)SettingsDatabase.GetSettings<Settings>();
+          return (MySettingsClass)SettingsDatabase.GetSettings<MySettingsClass>();
      }
 }
 ```
+Note that the static class `SettingsDatabase` is located in the ModLib.Definitions namespace (in the ModLib.Definitions.dll library). This method will return the deserialised data for your settings class if ModLib is loaded or the default values for your settings class if ModLib is not loaded. In this way, the end user change choose to whether have the settings menu installed or not and it will not affect the functioning of your mod.
