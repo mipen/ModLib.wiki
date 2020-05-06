@@ -46,4 +46,4 @@ public static MySettingsClass Instance
      }
 }
 ```
-Note that the static class `SettingsDatabase` is located in the ModLib.Definitions namespace (in the ModLib.Definitions.dll library). This method will return the deserialised data for your settings class if ModLib is loaded or the default values for your settings class if ModLib is not loaded. In this way, the end user change choose to whether have the settings menu installed or not and it will not affect the functioning of your mod.
+Note that the static class `SettingsDatabase` is located in the `ModLib.Definitions` namespace (in the ModLib.Definitions.dll library). This method will return the deserialised data for your settings class if ModLib is loaded or the default values for your settings class if ModLib is not loaded. In this way, the end user change choose to whether have the settings menu installed or not and it will not affect the functioning of your mod.
